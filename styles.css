@@ -1,0 +1,80 @@
+/* Remove default margin to eliminate the gap below the title bar */
+body {
+    margin: 0;
+}
+
+/* Ensure the main containers fill the viewport height for the flexbox layout to work correctly */
+html, body {
+    height: 100%;
+}
+
+/* New rule to constrain the main area and prevent it from growing beyond the viewport */
+main {
+    overflow-y: hidden;
+}
+
+/* --- Chat Layout Fix --- */
+#chat {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+#chat-messages {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+#chat-input-area {
+    flex-shrink: 0;
+}
+
+/* --- Config Layout --- */
+#config {
+    /* Take up the full height of the parent <main> element */
+    height: 100%;
+    /* Show a scrollbar only if the content inside overflows */
+    overflow-y: auto;
+}
+
+
+/* --- Chat Bubble Styling --- */
+.message {
+    padding: 10px 15px;
+    border-radius: 18px;
+    margin-bottom: 10px;
+    max-width: 80%;
+    word-wrap: break-word;
+}
+
+.user-message {
+    background-color: #007bff;
+    color: white;
+    align-self: flex-end;
+    margin-left: auto;
+}
+
+.llm-message {
+    background-color: #e9ecef;
+    color: #333;
+    align-self: flex-start;
+    margin-right: auto;
+}
+
+/* New style for the loading bubble */
+.llm-message.loading {
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* Aligns spinner to the left */
+}
+
+/* Highlighting for TTS playback */
+.highlight {
+    background-color: #cce5ff;
+    padding: 2px;
+    border-radius: 3px;
+}
+

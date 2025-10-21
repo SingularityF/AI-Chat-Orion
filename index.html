@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" class="h-100">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chat Orion</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="d-flex flex-column h-100">
+
+    <nav class="navbar navbar-expand-sm navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">AI Chat Orion</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" data-page="chat">Chat</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-page="config">Config</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main content area now correctly fills remaining space and allows children to manage their own scrolling -->
+    <main class="flex-grow-1">
+        <!-- Chat Interface -->
+        <div id="chat" class="d-flex flex-column h-100">
+            <div id="chat-messages" class="flex-grow-1 p-3">
+                <!-- Messages will be appended here -->
+            </div>
+            <div id="chat-input-area" class="p-3 border-top bg-light">
+                <div class="d-flex gap-2">
+                    <button id="new-conversation" class="btn btn-secondary" title="New Conversation">New</button>
+                    <button id="replay-tts" class="btn btn-info" title="Replay Last Message">Replay</button>
+                    <button id="stop-tts" class="btn btn-warning" title="Stop Playback">Stop</button>
+                </div>
+                <div class="input-group mt-2">
+                    <textarea id="chat-input" class="form-control" rows="2" placeholder="Type your message..."></textarea>
+                    <button id="send-button" class="btn btn-primary">Send</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Config Interface -->
+        <div id="config" class="d-none p-4">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">Ollama LLM Settings</div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label for="ollama-endpoint" class="form-label">Ollama Endpoint</label>
+                                <input type="text" class="form-control" id="ollama-endpoint" placeholder="http://localhost:11434">
+                            </div>
+                            <div class="mb-3">
+                                <label for="llm-model" class="form-label">LLM Model</label>
+                                <input type="text" class="form-control" id="llm-model" placeholder="e.g., llama3">
+                            </div>
+                            <div class="mb-3">
+                                <label for="max-memory" class="form-label">Maximum Memory (Tokens)</label>
+                                <input type="number" class="form-control" id="max-memory" value="2048">
+                            </div>
+                             <div class="mb-3">
+                                <label for="system-prompt" class="form-label">System Prompt</label>
+                                <textarea id="system-prompt" class="form-control" rows="4"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">Inworld TTS Settings</div>
+                        <div class="card-body">
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" role="switch" id="tts-enabled">
+                                <label class="form-check-label" for="tts-enabled">Enable TTS</label>
+                            </div>
+                             <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" role="switch" id="tts-full-message">
+                                <label class="form-check-label" for="tts-full-message">Send Full Message to TTS</label>
+                            </div>
+                            <div class="mb-3">
+                                <label for="inworld-api-key" class="form-label">API Key (Base64 Encoded)</label>
+                                <input type="password" class="form-control" id="inworld-api-key">
+                            </div>
+                            <div class="mb-3">
+                                <label for="inworld-voice-id" class="form-label">Voice ID</label>
+                                <input type="text" class="form-control" id="inworld-voice-id">
+                            </div>
+                            <div class="mb-3">
+                                <label for="inworld-model-id" class="form-label">Model ID</label>
+                                <input type="text" class="form-control" id="inworld-model-id" value="inworld-tts-1-max">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-4 text-center">
+                <button id="save-config" class="btn btn-success">Save Configuration</button>
+                <p id="config-status" class="mt-2 text-muted"></p>
+            </div>
+        </div>
+    </main>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="renderer.js"></script>
+</body>
+</html>
+
